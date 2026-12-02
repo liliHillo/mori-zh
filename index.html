@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>森 Mori — 手工香水</title>
+<meta name="description" content="森 Mori 在杭州与上海的两间工坊里，以小批量手工调制香水。每一瓶都静置九十天，才会交到你手上。">
+<style>
+:root{
+  --bone:#EFEBE3;
+  --ink:#1F1D1A;
+  --clay:#8A5A40;
+  --moss:#5B6150;
+  --clay-soft:#C9A58B;
+  --line:rgba(31,29,26,.18);
+  --serif:"Songti SC","Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.95;letter-spacing:.03em;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--clay);outline-offset:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bone);padding:8px 14px;font-family:var(--sans);font-size:13px;z-index:20}
+.skip:focus{left:8px}
+.label{font-family:var(--sans);font-size:12px;letter-spacing:.28em}
+.muted{color:#4a463f}
+h1,h2,h3{font-weight:500;line-height:1.3;letter-spacing:.04em;text-wrap:balance}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:var(--bone);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:inline-flex;align-items:baseline;gap:12px;text-decoration:none;font-size:24px;line-height:1}
+.logo b{font-weight:500}
+.logo span{font-family:var(--sans);font-size:12px;letter-spacing:.34em}
+nav ul{display:flex;gap:clamp(20px,3.4vw,48px);list-style:none}
+nav ul a{font-family:var(--sans);font-size:14px;letter-spacing:.2em;text-decoration:none;padding:6px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}
+nav ul a:hover{background-size:100% 1px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,80px);align-items:end;padding-top:clamp(40px,7vw,96px);padding-bottom:clamp(56px,8vw,112px)}
+.hero .label{color:var(--clay);margin-bottom:28px;display:block}
+.hero h1{font-size:clamp(40px,5.4vw,80px);line-height:1.2;margin-bottom:28px;letter-spacing:.08em}
+.hero h1 em{font-style:normal;color:var(--clay)}
+.hero p{max-width:26em;margin-bottom:40px}
+.btn{display:inline-flex;align-items:center;gap:14px;font-family:var(--sans);font-size:14px;letter-spacing:.2em;text-decoration:none;color:var(--bone);background:var(--ink);padding:17px 30px;border:1px solid var(--ink);transition:background .25s,color .25s}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn span{display:inline-block;width:28px;height:1px;background:currentColor;transition:width .3s}
+.btn:hover span{width:40px}
+.plate{position:relative;aspect-ratio:5/6;overflow:hidden;background:
+  radial-gradient(120% 90% at 78% 12%,#D9C3AE 0%,rgba(217,195,174,0) 55%),
+  linear-gradient(172deg,#B98C6E 0%,var(--clay) 48%,#4A3426 100%)}
+.plate::before{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
+.bottle{position:absolute;left:34%;bottom:9%;width:25%;height:58%;background:linear-gradient(90deg,rgba(31,29,26,.82),rgba(60,48,40,.55) 40%,rgba(31,29,26,.9))}
+.bottle::before{content:"";position:absolute;left:30%;right:30%;top:-14%;height:14%;background:var(--ink)}
+.bottle::after{content:"";position:absolute;left:14%;top:12%;width:2px;height:62%;background:rgba(239,235,227,.4)}
+.shadow{position:absolute;left:30%;bottom:6%;width:60%;height:3%;background:rgba(31,29,26,.35);filter:blur(10px)}
+.plate .cap{position:absolute;right:20px;bottom:18px;color:var(--bone);font-family:var(--sans);font-size:12px;letter-spacing:.24em}
+
+/* sections */
+section{padding-top:clamp(64px,9vw,128px);padding-bottom:clamp(64px,9vw,128px)}
+.head{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,80px);margin-bottom:clamp(40px,6vw,80px);align-items:end}
+.head .label{color:var(--clay)}
+.head h2{font-size:clamp(30px,3.8vw,52px);margin-top:14px}
+.head p{max-width:28em}
+
+/* collection */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,36px)}
+.card{display:block;text-decoration:none}
+.card:nth-child(2){margin-top:clamp(0px,6vw,88px)}
+.card:nth-child(3){margin-top:clamp(0px,12vw,176px)}
+.art{position:relative;aspect-ratio:3/4;overflow:hidden;margin-bottom:22px}
+.art i{position:absolute;display:block;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+.card:hover .art i,.card:focus-visible .art i{transform:translateY(-8px)}
+.a1{background:linear-gradient(180deg,#6F7564,var(--moss) 60%,#3F4337)}
+.a1 i{left:50%;bottom:0;width:2px;height:62%;background:var(--bone);opacity:.7}
+.a1 i+i{left:28%;height:40%;opacity:.4}
+.a2{background:linear-gradient(200deg,#D8CDBB,#BFAF98 70%,#A8967D)}
+.a2 i{left:50%;top:22%;width:46%;aspect-ratio:1;margin-left:-23%;border-radius:50%;background:var(--bone);opacity:.85}
+.a3{background:linear-gradient(170deg,var(--clay),#5A3A29)}
+.a3 i{left:24%;right:24%;bottom:0;height:58%;border-radius:999px 999px 0 0;background:var(--clay-soft);opacity:.75}
+.card .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:#4a463f}
+.card h3{font-size:28px;margin:8px 0 6px}
+.card p{font-size:16px;max-width:20em}
+.card .more{display:inline-block;margin-top:14px;font-family:var(--sans);font-size:13px;letter-spacing:.2em;border-bottom:1px solid currentColor;padding-bottom:3px;line-height:1.6}
+
+/* story */
+.story{background:var(--moss);color:var(--bone)}
+.story-in{display:grid;grid-template-columns:4fr 7fr;gap:clamp(32px,7vw,120px)}
+.story .label{opacity:.85}
+.story blockquote{font-size:clamp(26px,3.2vw,44px);line-height:1.5;margin-bottom:48px;letter-spacing:.06em}
+.story .cols{columns:2;column-gap:40px;font-size:16px;text-align:justify}
+.story .cols p+p{margin-top:1em}
+.story .sig{margin-top:40px;font-family:var(--sans);font-size:13px;letter-spacing:.2em;opacity:.9}
+
+/* craft */
+.craft-in{display:grid;grid-template-columns:6fr 5fr;gap:clamp(32px,7vw,120px);align-items:start}
+.list{list-style:none;border-top:1px solid var(--ink)}
+.list li{display:grid;grid-template-columns:56px 1fr auto;gap:4px 12px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line)}
+.list .n{font-family:var(--sans);font-size:13px;letter-spacing:.14em;color:var(--clay)}
+.list h3{font-size:26px}
+.list p{font-size:16px;margin-top:2px;max-width:28em;grid-column:2}
+.list .o{font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:#4a463f;text-align:right}
+.facts{position:sticky;top:100px}
+.facts .big{font-size:clamp(72px,9vw,128px);line-height:1;color:var(--clay);font-weight:400}
+.facts .big small{font-size:.26em;letter-spacing:.1em;margin-left:.3em}
+.facts p{margin-top:16px;max-width:20em}
+.facts dl{margin-top:36px;border-top:1px solid var(--line)}
+.facts dl div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.facts dt{font-family:var(--sans);font-size:12px;letter-spacing:.2em;padding-top:3px;white-space:nowrap}
+
+/* appointment */
+.visit{background:#E3DCCF}
+.visit-in{display:grid;grid-template-columns:6fr 5fr;gap:clamp(32px,7vw,120px)}
+.visit h2{font-size:clamp(30px,3.8vw,52px);margin:14px 0 24px}
+.visit .label{color:var(--clay)}
+.visit ul{list-style:none;margin-top:32px;border-top:1px solid var(--line)}
+.visit ul li{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+form{display:grid;gap:26px;align-content:start}
+.f label{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.24em;margin-bottom:6px}
+.f input,.f select{width:100%;font:inherit;font-size:18px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:8px 0;appearance:none;-webkit-appearance:none}
+.f select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 10px) 55%,calc(100% - 5px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.f input:focus-visible,.f select:focus-visible{outline:none;border-bottom-color:var(--clay);box-shadow:0 2px 0 var(--clay)}
+form .btn{justify-self:start;cursor:pointer}
+.note{font-size:16px;min-height:1.9em;color:var(--clay)}
+
+/* footer */
+footer{background:var(--ink);color:var(--bone);padding-top:80px;padding-bottom:36px}
+.foot{display:grid;grid-template-columns:5fr 2fr 2fr 3fr;gap:32px;padding-bottom:64px}
+footer .logo{font-size:32px;margin-bottom:18px}
+footer p,footer li{font-size:15px;color:#d6d0c4}
+footer ul{list-style:none;display:grid;gap:6px;margin-top:14px}
+footer .label{color:var(--clay-soft)}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline;text-underline-offset:4px}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(239,235,227,.2);padding-top:22px;font-family:var(--sans);font-size:12px;letter-spacing:.12em;color:#bdb7ab;line-height:1.8}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.art i,.btn span{transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+  .hero,.head,.story-in,.craft-in,.visit-in{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+  .card:nth-child(n){margin-top:0}
+  .art{aspect-ratio:4/3}
+  .story .cols{columns:1}
+  .facts{position:static}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot>div:first-child{grid-column:1/-1}
+  .plate{aspect-ratio:4/5}
+}
+@media (max-width:480px){
+  nav ul{gap:16px}
+  nav ul a{font-size:13px;letter-spacing:.1em}
+  .logo span{display:none}
+  .list li{grid-template-columns:36px 1fr}
+  .list .o{grid-column:2;text-align:left}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header id="top">
+  <nav class="wrap" aria-label="主导航">
+    <a class="logo" href="#top" aria-label="森 Mori，返回顶部"><b>森</b><span>MORI</span></a>
+    <ul>
+      <li><a href="#collection">香调</a></li>
+      <li><a href="#story">工坊</a></li>
+      <li><a href="#craft">工艺</a></li>
+      <li><a href="#visit">预约</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="hero wrap">
+    <div class="rv">
+      <span class="label">手工小批量香水 · 杭州 / 上海</span>
+      <h1>让香气，<br><em>慢慢</em>沉淀。</h1>
+      <p class="muted">每一批只调制六十瓶，每一瓶都要在暗处静置九十天，才会离开工坊。我们不赶时间，你会闻得出来。</p>
+      <a class="btn" href="#collection">探索三款香调 <span aria-hidden="true"></span></a>
+    </div>
+    <div class="plate rv" role="img" aria-label="抽象静物：深色玻璃瓶立于陶土色的暖光之中">
+      <div class="shadow"></div>
+      <div class="bottle"></div>
+      <div class="cap">03 · 苔上雨</div>
+    </div>
+  </div>
+
+  <section id="collection" class="wrap" aria-labelledby="c-h">
+    <div class="head rv">
+      <div><span class="label">三款香调</span><h2 id="c-h">不分季节，<br>只有三种气味。</h2></div>
+      <p class="muted">每一款都围绕一种我们反复回到的原料展开。淡香精，50 毫升，盛于手工吹制的玻璃瓶中，每只瓶身都略有不同。</p>
+    </div>
+    <div class="grid3">
+      <a class="card rv" href="#visit">
+        <div class="art a1" aria-hidden="true"><i></i><i></i></div>
+        <div class="meta"><span>01</span><span>¥1,280</span></div>
+        <h3>桧木烟</h3>
+        <p class="muted">柏木心材，一缕烧过的雪松，火熄之后微凉的石头。</p>
+        <span class="more">到工坊试香</span>
+      </a>
+      <a class="card rv" href="#visit">
+        <div class="art a2" aria-hidden="true"><i></i></div>
+        <div class="meta"><span>02</span><span>¥1,280</span></div>
+        <h3>盐与无花果叶</h3>
+        <p class="muted">无花果叶的青涩乳香，晒干的浮木，被午后阳光晒暖的皮肤。</p>
+        <span class="more">到工坊试香</span>
+      </a>
+      <a class="card rv" href="#visit">
+        <div class="art a3" aria-hidden="true"><i></i></div>
+        <div class="meta"><span>03</span><span>¥1,480</span></div>
+        <h3>苔上雨</h3>
+        <p class="muted">橡木苔、潮湿的陶土与一点鸢尾根。推门走进花园之前的那种气味。</p>
+        <span class="more">到工坊试香</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="story" class="story" aria-labelledby="s-h">
+    <div class="wrap story-in">
+      <div class="rv"><span class="label">工坊手记</span></div>
+      <div class="rv">
+        <h2 id="s-h" style="position:absolute;left:-999px">品牌故事</h2>
+        <blockquote>“森”，是一片小小的树林。我们从一间屋子、一排酊剂架开始。</blockquote>
+        <div class="cols">
+          <p>2016 年，森遥离开格拉斯的一家香水工坊，带着一箱小瓶样品，和一点对“快”的不以为然。她在杭州租下一间旧茶庄，开始慢慢萃取：杉木刨花、无花果枝、屋檐上接来的雨水。</p>
+          <p>如今我们是六个人，仍在那间老屋里工作；2022 年，上海的第二间工作室开门。我们一年做不到四千瓶。比起让你拥有五瓶，我们更希望你把其中一瓶用上十年。</p>
+        </div>
+        <p class="sig">森遥 · 创始人</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="craft" class="wrap" aria-labelledby="k-h">
+    <div class="craft-in">
+      <div>
+        <div class="rv" style="margin-bottom:48px"><span class="label" style="color:var(--clay)">工艺与原料</span>
+        <h2 id="k-h" style="font-size:clamp(30px,3.8vw,52px);margin-top:14px">放进去什么，<br>又等了多久。</h2></div>
+        <ol class="list rv">
+          <li><span class="n">01</span><h3>日本桧木</h3><span class="o">奈良</span><p class="muted">只取自然落下的枝条蒸馏。清透微柠，像刚用过的檜木浴场。</p></li>
+          <li><span class="n">02</span><h3>无花果叶净油</h3><span class="o">葡萄牙 · 阿尔加维</span><p class="muted">八月采摘，浸提三周。青、乳白，带一点刻意保留的微苦。</p></li>
+          <li><span class="n">03</span><h3>橡木苔与鸢尾根</h3><span class="o">意大利 · 托斯卡纳</span><p class="muted">鸢尾根需晾干三年才能入香。气味像凉凉的粉，和泥土。</p></li>
+        </ol>
+      </div>
+      <aside class="facts rv" aria-label="工艺细节">
+        <div class="big">90<small>天</small></div>
+        <p class="muted">每一批都在深色玻璃中静置，之后才过滤、装瓶，并手工编号。</p>
+        <dl>
+          <div><dt>香精浓度</dt><dd>18%</dd></div>
+          <div><dt>每批数量</dt><dd>60 瓶</dd></div>
+          <div><dt>酒精基底</dt><dd>有机葡萄蒸馏酒精</dd></div>
+          <div><dt>空瓶回收</dt><dd>寄回即可补充装</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section id="visit" class="visit" aria-labelledby="v-h">
+    <div class="wrap visit-in">
+      <div class="rv">
+        <span class="label">预约到访</span>
+        <h2 id="v-h">一个小时，几缕香，一壶茶。</h2>
+        <p class="muted" style="max-width:28em">到杭州或上海的工坊，不赶时间地把三款香调都试一遍。如果不方便出门，我们也可以寄出一套三支装小样，并附上每一款的留香笔记。</p>
+        <ul>
+          <li>杭州 · 西湖区，周二至周六 11:00–17:00</li>
+          <li>上海 · 徐汇区武康路，周三至周六 12:00–18:00</li>
+          <li>小样套装 · ¥168，购买正装时可抵扣</li>
+        </ul>
+      </div>
+      <form class="rv" id="appt" novalidate>
+        <div class="f"><label for="name">姓名</label><input id="name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="tel">手机号</label><input id="tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" required></div>
+        <div class="f"><label for="kind">我想要</label>
+          <select id="kind" name="kind"><option>杭州工坊预约</option><option>上海工坊预约</option><option>邮寄小样套装</option></select></div>
+        <button class="btn" type="submit">预约时间 <span aria-hidden="true"></span></button>
+        <p class="note" id="note" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="#top" aria-label="森 Mori，返回顶部"><b>森</b><span>MORI</span></a><p style="max-width:22em">手工香水，在杭州与上海的工坊里慢慢调制。</p></div>
+      <div><span class="label">到访</span><ul><li><a href="#visit">杭州</a></li><li><a href="#visit">上海</a></li><li><a href="#visit">小样</a></li></ul></div>
+      <div><span class="label">工坊</span><ul><li><a href="#story">手记</a></li><li><a href="#craft">原料</a></li><li><a href="#collection">补充装</a></li></ul></div>
+      <div><span class="label">联系我们</span><ul><li>微信公众号：森MORI</li><li>小红书：@森MORI工坊</li><li><a href="mailto:hello@mori-atelier.example">hello@mori-atelier.example</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 森 Mori 工坊 · 沪ICP备00000000号（示例）</span><span>配送与退换 · 隐私政策</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var h=document.querySelector('header');
+  var onScroll=function(){h.classList.toggle('scrolled',window.scrollY>8)};
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+    },{threshold:.12});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in')})}
+
+  var f=document.getElementById('appt'),n=document.getElementById('note');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=f.name.value.trim(),tel=f.tel.value.trim();
+    if(!name||!/^1[3-9]\d{9}$/.test(tel)){n.textContent='请填写姓名和 11 位手机号。';return}
+    n.textContent='谢谢你，'+name+'。我们会在两个工作日内与你联系。';
+    f.reset();
+  });
+})();
+</script>
+</body>
+</html>
